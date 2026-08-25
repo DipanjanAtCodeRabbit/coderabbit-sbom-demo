@@ -1,0 +1,8 @@
+language: en-US
+reviews:
+  path_filters:
+    - "!sbom/**"
+  tools:
+    # Enables dependency / SBOM vulnerability scanning on PRs.
+    sast:
+      enabled: true
