@@ -41,6 +41,24 @@ CodeRabbit's security product ingests each service's SBOM
    and the SBOM so a bumped dependency that never regenerated its SBOM is
    caught before merge.
 
+## Getting a complete vulnerability report
+
+CodeRabbit's SBOM inventory (Syft) and dependency-vulnerability matching
+(OSV) run as **separate scan targets**. To see real CVE findings instead of
+an empty `known_vulnerabilities` column:
+
+1. Trigger both the `sbom` **and** `dependencies` scan targets for this repo
+   (not just `sbom` on its own) — the CSV export joins whatever the latest
+   completed run of each target found, so if `dependencies` never ran you'll
+   get real components listed with zero matched vulnerabilities.
+2. Make sure every manifest has a **committed lockfile**. OSV's scanner reads
+   lockfiles (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`,
+   `requirements.txt`, `poetry.lock`, ...) and deliberately skips a bare
+   `package.json` it can't extract from — a Node service without a
+   `package-lock.json` will be invisible to the dependency scan even though
+   Syft still lists it in the SBOM. `node-service/package-lock.json` is
+   committed here for exactly this reason.
+
 ## Regenerating the SBOMs
 
 The committed SBOMs were generated with the standard CycloneDX generators
