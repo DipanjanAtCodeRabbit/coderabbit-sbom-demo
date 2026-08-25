@@ -21,12 +21,19 @@ sbom/             Pre-generated CycloneDX SBOMs for both services
 
 ## What's intentionally vulnerable
 
-| Service        | Package  | Pinned version | Known issue                              |
-|----------------|----------|-----------------|-------------------------------------------|
-| node-service   | lodash   | 4.17.15          | CVE-2020-8203 (prototype pollution)       |
-| node-service   | minimist | 0.0.8            | CVE-2020-7598 (prototype pollution)       |
-| python-service | PyYAML   | 5.1              | CVE-2020-1747 (arbitrary code execution via `full_load`) |
-| python-service | requests | 2.19.1           | CVE-2018-18074 (credential leak on redirect) |
+| Service        | Package    | Pinned version | Known issue                                                        | Severity |
+|----------------|------------|-----------------|---------------------------------------------------------------------|----------|
+| node-service   | underscore | 1.12.0          | CVE-2021-23358 (sandbox escape → arbitrary code execution)          | CRITICAL (9.8) |
+| node-service   | handlebars | 4.0.12          | CVE-2019-19919 (prototype pollution → remote code execution)        | CRITICAL (9.8) |
+| node-service   | minimist   | 0.0.8           | CVE-2021-44906 (prototype pollution)                                 | CRITICAL (9.8) |
+| node-service   | lodash     | 4.17.15         | CVE-2020-8203 (prototype pollution)                                  | HIGH (7.4) |
+| python-service | Django     | 2.2.9           | CVE-2020-7471 (SQL injection via `StringAgg`)                       | CRITICAL (9.8) |
+| python-service | Pillow     | 8.1.0           | CVE-2021-25289 / CVE-2021-25291 (out-of-bounds write in image decoders) | CRITICAL (9.8) |
+| python-service | PyYAML     | 5.1             | CVE-2020-1747 (arbitrary code execution via `full_load`)            | CRITICAL (9.8) |
+| python-service | requests   | 2.19.1          | CVE-2018-18074 (credential leak on redirect)                        | MEDIUM (5.9) — kept as a lower-severity contrast case |
+
+This gives the scan a realistic severity spread (mostly critical/high, with
+one medium) instead of everything landing in the same bucket.
 
 ## How CodeRabbit uses the SBOM
 
@@ -79,8 +86,8 @@ Once CodeRabbit flags the vulnerable components, the fix is a normal
 dependency bump:
 
 ```bash
-cd node-service && npm install lodash@^4.17.21 minimist@^1.2.6
-cd python-service && pip install --upgrade "PyYAML>=5.4" "requests>=2.20.0"
+cd node-service && npm install lodash@^4.17.21 minimist@^1.2.6 underscore@^1.13.7 handlebars@^4.7.7
+cd python-service && pip install --upgrade "PyYAML>=5.4" "requests>=2.20.0" "Django>=2.2.10" "Pillow>=8.1.1"
 ```
 
 Regenerate the SBOMs after bumping so they stay in sync with the manifests.

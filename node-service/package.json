@@ -8,7 +8,9 @@
   },
   "dependencies": {
     "lodash": "4.17.15",
-    "minimist": "0.0.8"
+    "minimist": "0.0.8",
+    "underscore": "1.12.0",
+    "handlebars": "4.0.12"
   },
   "license": "MIT"
 }

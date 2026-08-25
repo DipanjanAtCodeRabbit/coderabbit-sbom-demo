@@ -2,7 +2,7 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "serialNumber": "urn:uuid:9c1a6e1a-6b8e-4f0e-8f0a-1a2b3c4d5e02",
-  "version": 1,
+  "version": 2,
   "metadata": {
     "timestamp": "2026-08-25T00:00:00Z",
     "component": {
@@ -25,6 +25,20 @@
       "version": "2.19.1",
       "purl": "pkg:pypi/requests@2.19.1",
       "licenses": [{ "license": { "id": "Apache-2.0" } }]
+    },
+    {
+      "type": "library",
+      "name": "Django",
+      "version": "2.2.9",
+      "purl": "pkg:pypi/django@2.2.9",
+      "licenses": [{ "license": { "id": "BSD-3-Clause" } }]
+    },
+    {
+      "type": "library",
+      "name": "Pillow",
+      "version": "8.1.0",
+      "purl": "pkg:pypi/pillow@8.1.0",
+      "licenses": [{ "license": { "id": "HPND" } }]
     }
   ]
 }
